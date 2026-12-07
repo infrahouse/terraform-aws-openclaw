@@ -12,7 +12,7 @@ Terraform module (`terraform-aws-openclaw`) that deploys [OpenClaw](https://gith
 # Format Terraform files (pre-commit hook checks this)
 terraform fmt -recursive
 
-# Lint (Terraform formatting + YAML linting)
+# Lint (terraform fmt -check, then the Checkov scan with .checkov.yml)
 make lint
 
 # Run all tests (pytest-based, requires AWS credentials)
