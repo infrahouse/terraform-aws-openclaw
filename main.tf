@@ -112,6 +112,7 @@ module "openclaw_userdata" {
         cloudwatch_log_group = aws_cloudwatch_log_group.this.name
         ollama_default_model = var.ollama_default_model
         ollama_version       = var.ollama_version == null ? "" : var.ollama_version
+        openclaw_version     = var.openclaw_version
       })
       path        = "/opt/openclaw/setup-openclaw.py"
       permissions = "0755"
@@ -126,9 +127,10 @@ module "openclaw_userdata" {
     },
   ]
 
+  # Node 24: OpenClaw requires Node >= 24.16 since 2026.9.3 and refuses to start on Node 22.
   extra_repos = {
     nodesource = {
-      source = "deb [signed-by=$KEY_FILE] https://deb.nodesource.com/node_22.x nodistro main"
+      source = "deb [signed-by=$KEY_FILE] https://deb.nodesource.com/node_24.x nodistro main"
       keyid  = "6F71F525282841EEDAF851B42F59B5F99B1BE0B4"
     }
   }

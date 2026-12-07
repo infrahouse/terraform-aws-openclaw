@@ -74,15 +74,16 @@ installing dependencies. We replaced all of them:
 
 ### Node.js
 
-**Default guide**: `curl -fsSL https://deb.nodesource.com/setup_22.x | bash -`
+**Default guide**: `curl -fsSL https://deb.nodesource.com/setup_24.x | bash -`
 
 **Our approach**: APT repository via cloud-init `extra_repos` with GPG key
-verification:
+verification. OpenClaw requires Node.js 24.16 or newer, so the repository is
+the Node 24 line:
 
 ```hcl
 extra_repos = {
   nodesource = {
-    source = "deb [signed-by=$KEY_FILE] https://deb.nodesource.com/node_22.x nodistro main"
+    source = "deb [signed-by=$KEY_FILE] https://deb.nodesource.com/node_24.x nodistro main"
     keyid  = "6F71F525282841EEDAF851B42F59B5F99B1BE0B4"
   }
 }
@@ -111,11 +112,16 @@ written inline in the setup script with locked-down settings (dedicated
 
 ### OpenClaw
 
-**Our approach**: Local npm install under the `openclaw` user (no root):
+**Our approach**: Local npm install of a pinned version under the `openclaw`
+user (no root):
 
 ```bash
-su - openclaw -c 'mkdir -p ~/openclaw-app && cd ~/openclaw-app && npm init -y && npm install openclaw'
+su - openclaw -c 'mkdir -p ~/openclaw-app && cd ~/openclaw-app && npm init -y && \
+  npm install --save-exact openclaw@2026.10.35'
 ```
+
+The version comes from the `openclaw_version` input. Pinning it means a new
+OpenClaw release can't change what a new instance runs; raise it deliberately.
 
 No `npm install -g` (which requires root access to `/usr/lib/node_modules`).
 The systemd unit points to the local binary at

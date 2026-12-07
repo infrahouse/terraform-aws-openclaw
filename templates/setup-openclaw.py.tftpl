@@ -42,6 +42,7 @@ AWS_REGION = "${aws_region}"
 CLOUDWATCH_LOG_GROUP = "${cloudwatch_log_group}"
 OLLAMA_DEFAULT_MODEL = "${ollama_default_model}"
 OLLAMA_VERSION = "${ollama_version}"
+OPENCLAW_VERSION = "${openclaw_version}"
 TERRAFORM_CONFIG = json.loads(r'''${openclaw_config_json}''')
 
 
@@ -129,10 +130,11 @@ def write_env_file(keys):
 # --------------------------------------------------------------------------- #
 def install_openclaw():
     chown_recursive(OPENCLAW_HOME, "openclaw", "openclaw")
-    log.info("Installing OpenClaw via npm...")
+    log.info("Installing OpenClaw %s via npm...", OPENCLAW_VERSION)
     run(
         "su - openclaw -c "
-        "'mkdir -p ~/openclaw-app && cd ~/openclaw-app && npm init -y && npm install openclaw'"
+        "'mkdir -p ~/openclaw-app && cd ~/openclaw-app && npm init -y && "
+        f"npm install --save-exact openclaw@{OPENCLAW_VERSION}'"
     )
     log.info("OpenClaw installed.")
 
