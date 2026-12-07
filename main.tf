@@ -48,10 +48,12 @@ module "openclaw_pod" {
   health_check_grace_period = 60
 
   # ALB settings
-  alb_name_prefix                       = "${substr(var.service_name, 0, 5)}-"
-  alb_access_log_enabled                = true
-  alb_ingress_cidr_blocks               = var.allowed_cidrs
-  alb_healthcheck_path                  = "/"
+  alb_name_prefix         = "${substr(var.service_name, 0, 5)}-"
+  alb_access_log_enabled  = true
+  alb_ingress_cidr_blocks = var.allowed_cidrs
+  # The liveness probe. OpenClaw answers a trusted proxy that sends no forwarded client headers, as an ALB health
+  # check does, only on its probe paths; on "/" it returns 403 proxy_attribution_required.
+  alb_healthcheck_path                  = "/healthz"
   alb_healthcheck_port                  = 5173
   alb_healthcheck_response_code_matcher = "200-399"
   alb_healthcheck_interval              = 30
