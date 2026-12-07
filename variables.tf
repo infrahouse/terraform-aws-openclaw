@@ -137,6 +137,21 @@ variable "ollama_version" {
   nullable    = true
 }
 
+variable "openclaw_version" {
+  type        = string
+  description = <<-EOT
+    OpenClaw npm package version to install, e.g. "2026.10.35". The default is the version this module release was
+    tested with. A new OpenClaw release can raise its Node.js requirement or change its configuration, so raise this
+    deliberately.
+  EOT
+  default     = "2026.10.35"
+
+  validation {
+    condition     = can(regex("^[0-9]+\\.[0-9]+\\.[0-9]+(-[0-9A-Za-z.]+)?$", var.openclaw_version))
+    error_message = "openclaw_version must be an exact npm version such as 2026.10.35 or 2026.12.6-beta.2. Got: ${var.openclaw_version}"
+  }
+}
+
 variable "extra_packages" {
   type        = list(string)
   description = "Additional APT packages to install on the instance (e.g. gh for GitHub skill)."

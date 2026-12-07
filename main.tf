@@ -48,10 +48,12 @@ module "openclaw_pod" {
   health_check_grace_period = 60
 
   # ALB settings
-  alb_name_prefix                       = "${substr(var.service_name, 0, 5)}-"
-  alb_access_log_enabled                = true
-  alb_ingress_cidr_blocks               = var.allowed_cidrs
-  alb_healthcheck_path                  = "/"
+  alb_name_prefix         = "${substr(var.service_name, 0, 5)}-"
+  alb_access_log_enabled  = true
+  alb_ingress_cidr_blocks = var.allowed_cidrs
+  # The liveness probe. OpenClaw answers a trusted proxy that sends no forwarded client headers, as an ALB health
+  # check does, only on its probe paths; on "/" it returns 403 proxy_attribution_required.
+  alb_healthcheck_path                  = "/healthz"
   alb_healthcheck_port                  = 5173
   alb_healthcheck_response_code_matcher = "200-399"
   alb_healthcheck_interval              = 30
@@ -87,7 +89,7 @@ module "openclaw_pod" {
 
 module "openclaw_userdata" {
   source  = "registry.infrahouse.com/infrahouse/cloud-init/aws"
-  version = "2.4.0"
+  version = "2.4.1"
 
   environment   = var.environment
   role          = "base"
@@ -112,6 +114,7 @@ module "openclaw_userdata" {
         cloudwatch_log_group = aws_cloudwatch_log_group.this.name
         ollama_default_model = var.ollama_default_model
         ollama_version       = var.ollama_version == null ? "" : var.ollama_version
+        openclaw_version     = var.openclaw_version
       })
       path        = "/opt/openclaw/setup-openclaw.py"
       permissions = "0755"
@@ -126,9 +129,10 @@ module "openclaw_userdata" {
     },
   ]
 
+  # Node 24: OpenClaw requires Node >= 24.16 since 2026.9.3 and refuses to start on Node 22.
   extra_repos = {
     nodesource = {
-      source = "deb [signed-by=$KEY_FILE] https://deb.nodesource.com/node_22.x nodistro main"
+      source = "deb [signed-by=$KEY_FILE] https://deb.nodesource.com/node_24.x nodistro main"
       keyid  = "6F71F525282841EEDAF851B42F59B5F99B1BE0B4"
     }
   }

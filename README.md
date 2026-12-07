@@ -155,7 +155,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.
 |------|--------|---------|
 | <a name="module_api_keys"></a> [api\_keys](#module\_api\_keys) | registry.infrahouse.com/infrahouse/secret/aws | 1.1.1 |
 | <a name="module_openclaw_pod"></a> [openclaw\_pod](#module\_openclaw\_pod) | registry.infrahouse.com/infrahouse/website-pod/aws | 5.17.0 |
-| <a name="module_openclaw_userdata"></a> [openclaw\_userdata](#module\_openclaw\_userdata) | registry.infrahouse.com/infrahouse/cloud-init/aws | 2.4.0 |
+| <a name="module_openclaw_userdata"></a> [openclaw\_userdata](#module\_openclaw\_userdata) | registry.infrahouse.com/infrahouse/cloud-init/aws | 2.4.1 |
 
 ## Resources
 
@@ -214,6 +214,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.
 | <a name="input_key_name"></a> [key\_name](#input\_key\_name) | EC2 key pair name for SSH access. If null, a key pair is auto-generated. | `string` | `null` | no |
 | <a name="input_ollama_default_model"></a> [ollama\_default\_model](#input\_ollama\_default\_model) | Default Ollama model to pull on instance bootstrap. Set to null to skip. | `string` | `"qwen2.5:1.5b"` | no |
 | <a name="input_ollama_version"></a> [ollama\_version](#input\_ollama\_version) | Ollama release version to install (without leading 'v'). Null means resolve the latest GitHub release at bootstrap time. | `string` | `null` | no |
+| <a name="input_openclaw_version"></a> [openclaw\_version](#input\_openclaw\_version) | OpenClaw npm package version to install, e.g. "2026.10.35". The default is the version this module release was<br/>tested with. A new OpenClaw release can raise its Node.js requirement or change its configuration, so raise this<br/>deliberately. | `string` | `"2026.10.35"` | no |
 | <a name="input_root_volume_size"></a> [root\_volume\_size](#input\_root\_volume\_size) | Root EBS volume size in GB. 30 GB minimum recommended for Ollama models. | `number` | `30` | no |
 | <a name="input_service_name"></a> [service\_name](#input\_service\_name) | Service name used for resource naming, tags, and Cognito pool. | `string` | `"openclaw"` | no |
 | <a name="input_zone_id"></a> [zone\_id](#input\_zone\_id) | Route53 hosted zone ID for DNS validation and the A record. | `string` | n/a | yes |
