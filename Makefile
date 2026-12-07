@@ -47,8 +47,9 @@ test-clean:  ## Run a test and destroy resources
 		tests/test_module.py 2>&1 | tee pytest-$(shell date +%Y%m%d-%H%M%S)-output.log
 
 .PHONY: lint
-lint:  ## Check code style
+lint:  ## Check code style and scan with checkov
 	terraform fmt -check -recursive
+	checkov -d . --config-file .checkov.yml
 
 .PHONY: bootstrap
 bootstrap: install-hooks  ## Bootstrap the development environment
