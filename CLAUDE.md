@@ -74,6 +74,9 @@ The pre-commit hook runs `terraform fmt -check -recursive` and updates README.md
 
 ## CI Workflows
 
+- **terraform-CI.yml** — calls infrahouse/workflows' module CI with no inputs, as every module repository does:
+  `make bootstrap`, `make lint` (terraform fmt and checkov), then `make test`, on Python 3.13 and Terraform `latest`,
+  as `openclaw-tester`. Anything else CI must run goes into those targets, not into the workflow.
 - **terraform-review.yml** — Claude Code reviews PR diffs as a Terraform module reviewer, posts findings as PR comments.
 - **checkov.yml** — Runs Checkov security scanner on PRs to main.
 - GitHub workflows are managed by Terraform in `infrahouse8/github-control` — do not edit `.github/workflows/` directly.
